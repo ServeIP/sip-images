@@ -6,6 +6,7 @@
 #   ./build.sh --all
 #   PUSH=0 ./build.sh java/21          # build only, load nothing, push nothing
 #   PLATFORMS=linux/amd64 ./build.sh java/21
+#   FRESH=1 ./build.sh --all            # ignore the build cache
 #
 # Every argument is an image directory, <family>/<tag>, holding a Dockerfile.
 # It is pushed as ghcr.io/serveip/sip-images/<family>:<tag>, for example
@@ -70,9 +71,13 @@ build_one() {
 	local revision
 	revision="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || echo unknown)"
 
-	local output=()
+	# Always pull the base image again, so a release never builds on a stale or damaged local copy.
+	local output=(--pull)
 	if [[ "$PUSH" == "1" ]]; then
-		output=(--push)
+		output+=(--push)
+	fi
+	if [[ "${FRESH:-0}" == "1" ]]; then
+		output+=(--no-cache)
 	fi
 
 	echo "==> $image ($platforms)"
