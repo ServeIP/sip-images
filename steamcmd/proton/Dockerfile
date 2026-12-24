@@ -5,6 +5,9 @@ FROM        debian:trixie-slim
 
 LABEL       author="Torsten Widmann" maintainer="info@goover.de"
 
+LABEL       org.opencontainers.image.source="https://github.com/ServeIP/sip-images"
+LABEL       org.opencontainers.image.licenses=MIT
+
 ## install required packages
 RUN         dpkg --add-architecture i386
 RUN         apt update

@@ -1,0 +1,31 @@
+sip-images
+==========
+
+Container images for SIP Games by ServeIP.
+
+This repository is a fork of pterodactyl/yolks
+(https://github.com/pterodactyl/yolks), Copyright (c) 2020 Matthew Penner and
+Contributors, licensed under the MIT License; see LICENSE.md. Individual
+Dockerfiles and scripts keep the copyright headers of their authors.
+
+The images in installers/java_8, java_11, java_17, java_21 and java_25 come from
+pelican-eggs/yolks (https://github.com/pelican-eggs/yolks, commit 4564f24),
+Copyright (c) 2022 oliver194 and Contributors, licensed under the MIT License.
+
+Changes made by ServeIP:
+
+- Only the images used by SIP Games are kept (java 8, 11, 16, 17, 21 and 25;
+  games rust, source and valheim; steamcmd debian, sniper and proton; installers
+  alpine, debian and java_*). Every other image was removed.
+- Images are published as ghcr.io/serveip/sip-images/<family>:<tag>, and the
+  org.opencontainers.image.source label points at
+  https://github.com/ServeIP/sip-images.
+- The console prompt printed by the java and source entrypoints reads
+  container@sip.
+- The GitHub Actions workflows are replaced by build.sh.
+
+The changes made by ServeIP are released under the same MIT License.
+
+The images install third-party software (JDKs, SteamCMD, Steam Runtime, Proton,
+game servers) under their own licenses and terms. Those are not covered by this
+repository's license.

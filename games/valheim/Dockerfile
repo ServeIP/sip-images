@@ -2,6 +2,9 @@ FROM  --platform=$TARGETOS/$TARGETARCH ubuntu:22.04
 
 LABEL author="Daniel Barton" maintainer="danny6167@gmail.com"
 
+LABEL       org.opencontainers.image.source="https://github.com/ServeIP/sip-images"
+LABEL       org.opencontainers.image.licenses=MIT
+
 ENV   DEBIAN_FRONTEND noninteractive
 
 ## add container user

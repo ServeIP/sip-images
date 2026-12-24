@@ -4,7 +4,10 @@
 FROM         --platform=$TARGETOS/$TARGETARCH registry.gitlab.steamos.cloud/steamrt/sniper/platform:latest-container-runtime-depot
 
 LABEL       author="Alexander Ballauf" maintainer="admin@ballaual.de"
-LABEL       org.opencontainers.image.description SteamRT3 Platform image for Pterodactyl Source engine servers. 
+
+LABEL       org.opencontainers.image.source="https://github.com/ServeIP/sip-images"
+LABEL       org.opencontainers.image.licenses=MIT
+LABEL       org.opencontainers.image.description="SteamRT3 platform image for Source 2 game servers (Counter-Strike 2) on SIP Games"
 
 ## install required packages
 RUN         dpkg --add-architecture i386 \
