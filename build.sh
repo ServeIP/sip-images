@@ -65,6 +65,16 @@ build_one() {
 		context="$ROOT/$family"
 	fi
 
+	# A Windows checkout made before .gitattributes, or a copy of one, has CRLF line endings.
+	# bash inside the container then fails on "$'\r': command not found" (seen 2026-12-25).
+	local crlf
+	crlf="$(grep -rlIP '\r' "$context" || true)"
+	if [[ -n "$crlf" ]]; then
+		echo "error: CRLF line endings in the build context of $dir; check the files out again (git rm --cached -r . && git reset --hard):" >&2
+		echo "$crlf" >&2
+		return 1
+	fi
+
 	local image="$REGISTRY/$family:$tag"
 	local platforms
 	platforms="$(platforms_for "$dir")"
