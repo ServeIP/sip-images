@@ -39,7 +39,7 @@ cd /home/container || exit 1
 # Convert all of the "{{VARIABLE}}" parts of the command into the expected shell
 # variable format of "${VARIABLE}" before evaluating the string and automatically
 # replacing the values.
-PARSED=$(echo "${STARTUP}" | sed -e 's/{{/${/g' -e 's/}}/}/g' | eval echo "$(cat -)")
+STARTUP_SHELL=$(echo "${STARTUP}" | sed -e 's/{{/${/g' -e 's/}}/}/g')
 
 ## just in case someone removed the defaults.
 if [ "${STEAM_USER}" == "" ]; then
@@ -64,6 +64,19 @@ if [ -z ${AUTO_UPDATE} ] || [ "${AUTO_UPDATE}" == "1" ]; then
 else
     echo -e "Not updating game server as auto update was set to 0. Starting Server"
 fi
+
+# A startup of more than one command ("./prepare.sh && ./srcds_run ...") runs in this shell, as
+# Pelican's images do. The eval echo below would run everything after && inside its command
+# substitution, without console in or output.
+case "${STARTUP_SHELL}" in
+	*'&&'* | *'||'* | *';'*)
+		printf "\033[1m\033[33mcontainer@sip~ \033[0m%s\n" "$STARTUP_SHELL"
+		eval "$STARTUP_SHELL"
+		exit $?
+		;;
+esac
+
+PARSED=$(echo "${STARTUP_SHELL}" | eval echo "$(cat -)")
 
 # Display the command we're running in the output, and then execute it with the env
 # from the container itself.
